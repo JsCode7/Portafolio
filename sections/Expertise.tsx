@@ -1,6 +1,5 @@
 import { PanelsTopLeft, CodeXml, Cloud, Database, ArrowUpRight } from 'lucide-react';
 import Label from '@/components/Label';
-import Workflow from '@/components/Workflow';
 import Link from 'next/link';
 
 const skills = [
@@ -45,10 +44,12 @@ export default function Expertise() {
           </section>
         ))}
       </div>
-      <div className="ai">
+      <section className="ai">
         <div>
           <Label>Desarrollo asistido por IA</Label>
           <h3>Claude, Codex y modelos locales</h3>
+        </div>
+        <div>
           <p>
             Trabajo principalmente con <strong>Claude y Codex</strong>. También ejecuto modelos de pesos
             abiertos en local para experimentar.
@@ -62,8 +63,7 @@ export default function Expertise() {
             Cómo valido el código <ArrowUpRight />
           </Link>
         </div>
-        <Workflow />
-      </div>
+      </section>
     </section>
   );
 }
