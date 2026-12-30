@@ -384,27 +384,25 @@ figure img {
   font-size: clamp(16px, 1.14vw, 18px);
   margin-top: 10px;
 }
-.cases.all .agn {
-  grid-column: 1/-1;
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 5%;
-  align-items: center;
-  border-top: 1px solid var(--line);
-  padding-top: 54px;
+.personal {
+  margin-top: 52px;
 }
-.cases.all .agn .head,
+.cases + .personal {
+  border-top: 1px solid var(--line);
+  padding-top: 72px;
+  margin-top: 82px;
+}
+.personal > h3 {
+  font-size: clamp(32px, 3.6vw, 54px);
+  margin-bottom: 38px;
+}
+@media (min-width: 761px) {
+  .personal .cases {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .articles .head {
   margin-top: 0;
-}
-.cases.all .agn strong {
-  font-size: clamp(26px, 2.4vw, 37px);
-}
-.cases.all .agn .frame {
-  aspect-ratio: 2.3;
-}
-.cases:not(.all) .eyebrow {
-  display: none;
 }
 .articles {
   margin-top: 48px;
@@ -711,20 +709,6 @@ dialog .link,
   .cases {
     grid-template-columns: 1fr;
     gap: 37px;
-  }
-  .cases.all .agn {
-    display: block;
-    padding-top: 0;
-    border-top: 0;
-  }
-  .cases.all .agn .frame {
-    aspect-ratio: 16/9;
-  }
-  .case .eyebrow {
-    margin: 19px 0 7px;
-  }
-  .cases.all .agn strong {
-    font-size: 23px;
   }
   .head {
     margin-top: 16px;

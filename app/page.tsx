@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, Mail } from 'lucide-react';
+import Astronaut from '@/components/Astronaut';
 import Resume from '@/components/Resume';
 import Label from '@/components/Label';
 import Experience from '@/sections/Experience';
@@ -25,6 +26,10 @@ export default function Home() {
           </a>
           <Resume />
         </div>
+        <a href="#mapa" className="map-link">
+          <span className="orb" aria-hidden="true" />
+          Mapa estelar <ArrowDown />
+        </a>
       </div>
       <section className="story" id="sobre-mi">
         <div className="inner">
@@ -44,15 +49,7 @@ export default function Home() {
               cómo cambia el brillo de las estrellas y los núcleos de galaxias.
             </p>
           </div>
-          <div className="astronaut">
-            <Image
-              src="/v2/astronaut.webp"
-              alt="Astronauta programando en órbita"
-              width={800}
-              height={800}
-              loading="eager"
-            />
-          </div>
+          <Astronaut />
         </div>
       </section>
       <Experience />

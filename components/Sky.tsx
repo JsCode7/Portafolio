@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Play, Pause } from 'lucide-react';
+import { createGalaxy } from './galaxy';
 import { usePathname } from 'next/navigation';
 
 const colors = ['#94f6ff', '#c2b2ff', '#daf5ff', '#82b9ff'];
@@ -13,7 +14,22 @@ function star(ctx: CanvasRenderingContext2D, x: number, y: number, r: number) {
   }
 }
 
-function animateSky(sky: HTMLCanvasElement, trail: HTMLCanvasElement, paused: boolean) {
+function animateSky(
+  galaxyCanvas: HTMLCanvasElement,
+  sky: HTMLCanvasElement,
+  trail: HTMLCanvasElement,
+  paused: boolean,
+) {
+  let galaxy = createGalaxy(galaxyCanvas);
+  function restore() {
+    galaxy = createGalaxy(galaxyCanvas);
+    resize();
+  }
+  galaxyCanvas.addEventListener('webglcontextlost', preventLoss);
+  function preventLoss(e: Event) {
+    e.preventDefault();
+  }
+  galaxyCanvas.addEventListener('webglcontextrestored', restore);
   const ctx = sky.getContext('2d')!;
   const pen = trail.getContext('2d')!;
   const fine = matchMedia('(hover:hover) and (pointer:fine)');
@@ -36,12 +52,14 @@ function animateSky(sky: HTMLCanvasElement, trail: HTMLCanvasElement, paused: bo
     previous = 0,
     w = 0,
     h = 0;
+  let orbitUntil = 0;
   let lastX = -500,
     lastY = -500,
     lastMove = 0;
   function resize() {
     w = innerWidth;
     h = innerHeight;
+    galaxy?.resize(w, h);
     const dpr = Math.min(devicePixelRatio, 1.5);
     sky.width = w * dpr;
     sky.height = h * dpr;
@@ -54,6 +72,9 @@ function animateSky(sky: HTMLCanvasElement, trail: HTMLCanvasElement, paused: bo
   }
   function point(e: PointerEvent) {
     if (!fine.matches || e.pointerType === 'touch') return;
+    if (e.target instanceof Element && e.target.closest('a,button,summary')) {
+      orbitUntil = performance.now() + 1100;
+    }
     x = e.clientX / w - 0.5;
     y = e.clientY / h - 0.5;
     if (Math.hypot(e.clientX - lastX, e.clientY - lastY) < 5) return;
@@ -86,6 +107,7 @@ function animateSky(sky: HTMLCanvasElement, trail: HTMLCanvasElement, paused: bo
     ctx.clearRect(0, 0, w, h);
     const count = w < 760 ? 70 : stars.length;
     const offset = paused ? 0 : scrollY;
+    galaxy?.draw(t, dx, dy, scrollY);
     const attention = Math.max(0, 1 - (now - lastMove) / 900);
     for (let i = 0; i < count; i++) {
       const s = stars[i];
@@ -115,8 +137,22 @@ function animateSky(sky: HTMLCanvasElement, trail: HTMLCanvasElement, paused: bo
         star(ctx, px + k * 3, py - k * 1.6, k === 0 ? 3 : 1.8);
       }
     }
-    if (dust.length) {
+    if (dust.length || orbitUntil) {
       pen.clearRect(0, 0, w, h);
+      if (now < orbitUntil) {
+        pen.save();
+        pen.translate(lastX, lastY);
+        pen.rotate(-0.55);
+        pen.strokeStyle = '#95eaff';
+        pen.globalAlpha = 0.45 * Math.min(1, (orbitUntil - now) / 450);
+        pen.beginPath();
+        pen.ellipse(0, 0, 24, 10, 0, 0, 2 * Math.PI);
+        pen.stroke();
+        pen.globalAlpha *= 2;
+        pen.fillStyle = '#c2f4ff';
+        star(pen, Math.cos(5 * t) * 24, Math.sin(5 * t) * 10, 2.6);
+        pen.restore();
+      } else orbitUntil = 0;
       while (dust.length && now - dust[0].born > 450) dust.shift();
       dust.forEach((d, i) => {
         const age = Math.max(0, (now - d.born) / 450);
@@ -130,7 +166,7 @@ function animateSky(sky: HTMLCanvasElement, trail: HTMLCanvasElement, paused: bo
     frame = requestAnimationFrame(tick);
     if (now - previous < (dust.length ? 15 : 32)) return;
     previous = now;
-    draw(now);
+    if (!document.querySelector('dialog[open]')) draw(now);
   }
   function restart() {
     cancelAnimationFrame(frame);
@@ -146,6 +182,9 @@ function animateSky(sky: HTMLCanvasElement, trail: HTMLCanvasElement, paused: bo
   }
   return () => {
     cancelAnimationFrame(frame);
+    galaxy?.dispose();
+    galaxyCanvas.removeEventListener('webglcontextlost', preventLoss);
+    galaxyCanvas.removeEventListener('webglcontextrestored', restore);
     window.removeEventListener('resize', resize);
     window.removeEventListener('pointermove', point);
     document.removeEventListener('pointerleave', reset);
@@ -159,6 +198,7 @@ function animateSky(sky: HTMLCanvasElement, trail: HTMLCanvasElement, paused: bo
 
 export default function Sky() {
   const pathname = usePathname();
+  const galaxy = useRef<HTMLCanvasElement>(null);
   const sky = useRef<HTMLCanvasElement>(null);
   const trail = useRef<HTMLCanvasElement>(null);
   const [paused, setPaused] = useState(false);
@@ -179,11 +219,12 @@ export default function Sky() {
   }, []);
   useEffect(() => {
     document.documentElement.dataset.paused = String(paused);
-    return animateSky(sky.current!, trail.current!, paused);
+    return animateSky(galaxy.current!, sky.current!, trail.current!, paused);
   }, [paused, pathname]);
   const title = paused ? 'Activar animaciones' : 'Pausar animaciones';
   return (
     <>
+      <canvas className="sky galaxy" aria-hidden="true" ref={galaxy} />
       <canvas className="sky" aria-hidden="true" ref={sky} />
       <canvas className="trail" aria-hidden="true" ref={trail} />
       <button

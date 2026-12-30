@@ -4,6 +4,7 @@ import { Header, Footer } from '@/components/Shell';
 import '@/styles/globals.css';
 import '@/styles/experience.css';
 import '@/styles/motion.css';
+import '@/styles/universe.css';
 
 const title = 'José Daniel Sánchez · Desarrollador full stack';
 const description =

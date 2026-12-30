@@ -99,11 +99,6 @@ body::before {
     background-position: 0 0;
   }
 }
-@keyframes signal {
-  to {
-    background-position: 0 0;
-  }
-}
 @keyframes orbit {
   to {
     rotate: 180deg;
@@ -146,7 +141,7 @@ body::before {
   .astronaut {
     transform: translate(var(--mx, 0px), var(--my, 0px));
   }
-  .astronaut img {
+  .pilot {
     animation: fly 4.4s ease-in-out infinite alternate;
   }
   .eyebrow svg {
@@ -167,9 +162,7 @@ body::before {
   .case:nth-of-type(3n) {
     animation-delay: 0.12s;
   }
-  .ai ol:after {
-    animation: signal 3s linear infinite;
-  }
+
   @supports (animation-timeline: view()) {
     .numbers,
     .journey,

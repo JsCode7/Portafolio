@@ -1,14 +1,6 @@
-import {
-  PanelsTopLeft,
-  CodeXml,
-  Cloud,
-  Database,
-  BookOpenCheck,
-  Cable,
-  Braces,
-  ArrowUpRight,
-} from 'lucide-react';
+import { PanelsTopLeft, CodeXml, Cloud, Database, ArrowUpRight } from 'lucide-react';
 import Label from '@/components/Label';
+import Workflow from '@/components/Workflow';
 import Link from 'next/link';
 
 const skills = [
@@ -38,24 +30,6 @@ const skills = [
   ],
 ] as const;
 
-const workflow = [
-  [
-    BookOpenCheck,
-    'SDD',
-    'Con Spec-Driven Development defino requisitos y criterios de aceptación antes de pedir código.',
-  ],
-  [
-    Cable,
-    'MCP',
-    'Uso Model Context Protocol para conectar el agente con las herramientas y el contexto del proyecto.',
-  ],
-  [
-    Braces,
-    'Harness engineering',
-    'Preparo pruebas, reglas y comprobaciones automáticas para detectar fallos y orientar la siguiente iteración.',
-  ],
-] as const;
-
 export default function Expertise() {
   return (
     <section className="tech inner" id="tecnologias">
@@ -77,25 +51,18 @@ export default function Expertise() {
           <h3>Claude, Codex y modelos locales</h3>
           <p>
             Trabajo principalmente con <strong>Claude y Codex</strong>. También ejecuto modelos de pesos
-            abiertos en local para experimentar con distintas formas de resolver una tarea.
+            abiertos en local para experimentar.
+          </p>
+          <p>
+            Con <strong>SDD</strong> defino qué debe cumplir el código. Conecto al agente a las
+            herramientas del proyecto mediante <strong>MCP</strong> y preparo pruebas y reglas para guiar
+            sus correcciones. A eso lo llamo <strong>harness engineering</strong>.
           </p>
           <Link href="/blog/2" className="link">
             Cómo valido el código <ArrowUpRight />
           </Link>
         </div>
-        <ol>
-          {workflow.map(([Icon, title, text]) => (
-            <li key={title}>
-              <span>
-                <Icon />
-              </span>
-              <div>
-                <h4>{title}</h4>
-                <p>{text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <Workflow />
       </div>
     </section>
   );

@@ -15,6 +15,11 @@ export default function ProjectDetails({ project }: { project: Project }) {
         <h3>Implementación</h3>
         <p>{project.implementation}</p>
         <p className="tools">{project.stack.join(' · ')}</p>
+        {'repository' in project && (
+          <a className="link" href={project.repository} target="_blank" rel="noopener noreferrer">
+            Ver en GitHub <ArrowUpRight />
+          </a>
+        )}
         {project.id === 'agn' && (
           <Link className="link" href="/blog/3">
             Leer el artículo completo <ArrowUpRight />

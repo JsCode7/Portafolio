@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
-import { projects, type Category } from '@/constants/projects';
+import { projects, type Project } from '@/constants/projects';
 import Label from '@/components/Label';
 import Modal from '@/components/Modal';
 import ProjectDetails from '@/components/ProjectDetails';
@@ -24,10 +24,48 @@ function lightCard({
   style.setProperty('--shineY', y * 100 + '%');
 }
 
-const groups = ['Todos', ...new Set(projects.map((p) => p.category))] as const;
+const groups = ['Todos', ...new Set(projects.map((p) => p.category)), 'Personales'] as const;
+type Filter = (typeof groups)[number];
+function matches(p: Project, filter: Filter) {
+  return filter === 'Todos' || p.category === filter || (filter === 'Personales' && 'personal' in p);
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <Modal
+      name={project.title}
+      className={'item case ' + project.id}
+      label={
+        <>
+          <span
+            className="frame"
+            onPointerMove={lightCard}
+            onPointerLeave={(e) => e.currentTarget.removeAttribute('style')}
+          >
+            <Image src={'/v2/' + project.id + '.webp'} width={832} height={466} alt="" />
+          </span>
+          <span className="caption">
+            <span className="head">
+              <strong>{project.title}</strong>
+              <span className="go">
+                <ArrowUpRight />
+              </span>
+            </span>
+            <span className="summary">{project.summary}</span>
+          </span>
+        </>
+      }
+    >
+      <ProjectDetails project={project} />
+    </Modal>
+  );
+}
+
 export default function Projects() {
-  const [filter, setFilter] = useState<Category | 'Todos'>('Todos');
-  const list = projects.filter((p) => filter === 'Todos' || p.category === filter);
+  const [filter, setFilter] = useState<Filter>('Todos');
+  const list = projects.filter((p) => matches(p, filter));
+  const personal = list.filter((p) => 'personal' in p);
+  const professional = list.filter((p) => !('personal' in p));
   return (
     <section className="work" id="proyectos">
       <div className="inner collection">
@@ -36,49 +74,32 @@ export default function Projects() {
         <div className="filterbar" role="group" aria-label="Filtrar proyectos">
           {groups.map((group) => (
             <button key={group} aria-pressed={filter === group} onClick={() => setFilter(group)}>
-              {group}{' '}
-              <span>
-                {group === 'Todos'
-                  ? projects.length
-                  : projects.filter((p) => p.category === group).length}
-              </span>
+              {group} <span>{projects.filter((p) => matches(p, group)).length}</span>
             </button>
           ))}
         </div>
         <span className="sr-only" role="status">
           {list.length} proyectos
         </span>
-        <div className={'cases' + (filter === 'Todos' ? ' all' : '')} key={filter}>
-          {list.map((project) => (
-            <Modal
-              key={project.id}
-              name={project.title}
-              className={'item case ' + project.id}
-              label={
-                <>
-                  <span
-                    className="frame"
-                    onPointerMove={lightCard}
-                    onPointerLeave={(e) => e.currentTarget.removeAttribute('style')}
-                  >
-                    <Image src={'/v2/' + project.id + '.webp'} width={832} height={466} alt="" />
-                  </span>
-                  <span className="caption">
-                    {project.id === 'agn' && <Label>Proyecto personal</Label>}
-                    <span className="head">
-                      <strong>{project.title}</strong>
-                      <span className="go">
-                        <ArrowUpRight />
-                      </span>
-                    </span>
-                    <span className="summary">{project.summary}</span>
-                  </span>
-                </>
-              }
-            >
-              <ProjectDetails project={project} />
-            </Modal>
-          ))}
+        <div key={filter}>
+          {professional.length > 0 && (
+            <div className="cases">
+              {professional.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+          )}
+          {personal.length > 0 && (
+            <section className="personal">
+              <Label>Astronomía y código</Label>
+              <h3>Proyectos personales</h3>
+              <div className="cases">
+                {personal.map((project) => (
+                  <ProjectCard key={project.id} project={project} />
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </div>
     </section>

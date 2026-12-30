@@ -15,6 +15,12 @@ import Label from '@/components/Label';
 import Modal from '@/components/Modal';
 import ProjectDetails from '@/components/ProjectDetails';
 
+const coordinates = [
+  [24, 20],
+  [73, 30],
+  [28, 64],
+  [76, 73],
+];
 export default function Experience() {
   const [active, setActive] = useState(0);
   const job = jobs[active];
@@ -38,7 +44,7 @@ export default function Experience() {
           <span>proyectos y microservicios en producción</span>
         </div>
       </div>
-      <div className="inner journey">
+      <div className="inner journey" id="mapa">
         <Label>Trayectoria</Label>
         <div className="section-title">
           <h2>Experiencia</h2>
@@ -51,22 +57,55 @@ export default function Experience() {
             </button>
           </div>
         </div>
+        <p className="map-tip">Elige un planeta para explorar cada etapa.</p>
         <div className="journey-board">
-          <div className="stops" role="group" aria-label="Elige una etapa">
+          <div className="star-map" role="group" aria-label="Mapa de experiencia">
+            <svg className="route" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path
+                d="M24 20 C47 0 61 6 73 30 S47 48 28 64 S62 98 76 73"
+                vectorEffect="non-scaling-stroke"
+              />
+            </svg>
             {jobs.map((j, i) => (
               <button
                 key={j.name}
+                style={{ left: coordinates[i][0] + '%', top: coordinates[i][1] + '%' }}
+                className={'planet ' + j.scene}
                 onClick={() => setActive(i)}
                 aria-pressed={active === i}
                 aria-controls="job"
+                onKeyDown={(event) => {
+                  const dir = ['ArrowLeft', 'ArrowUp'].includes(event.key)
+                    ? -1
+                    : ['ArrowRight', 'ArrowDown'].includes(event.key)
+                      ? 1
+                      : 0;
+                  if (!dir) return;
+                  event.preventDefault();
+                  const target = (i + dir + jobs.length) % jobs.length;
+                  setActive(target);
+                  event.currentTarget.parentElement
+                    ?.querySelectorAll('button')
+                    [target].focus({ preventScroll: true });
+                }}
               >
-                <span className="waypoint" />
-                <span>
-                  <small>{j.dates}</small>
-                  <strong>{j.name}</strong>
-                </span>
+                <span className="orb" />
+                <strong>{j.scene === 'ces' ? 'CESFAM' : j.name}</strong>
+                <small>{j.dates}</small>
               </button>
             ))}
+            <span
+              className="probe"
+              aria-hidden="true"
+              style={{ left: coordinates[active][0] + '%', top: coordinates[active][1] + '%' }}
+            >
+              <svg viewBox="0 0 16 16" shapeRendering="crispEdges">
+                <path fill="#fff" d="M6 9V6h1V4h1V3h1V2h1V1h4v5h-1v1h-1v1h-2v1H9v1H6z" />
+                <path fill="#72eaff" d="M1 8V6h1V5h4v2H4v1zM8 14v-3h1v-1h2v3h-1v1z" />
+                <path fill="#52329d" d="M10 3h2v2h-2z" />
+                <path fill="#ee96ff" d="M2 12h2v-2h2v2H5v2H3v1H1v-2h1z" />
+              </svg>
+            </span>
           </div>
           <div id="job" className="scene" aria-live="polite">
             <Image key={job.scene} src={'/v2/' + job.scene + '.webp'} alt="" width={832} height={466} />

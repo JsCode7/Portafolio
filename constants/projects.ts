@@ -73,7 +73,23 @@ export const projects = [
     stack: ['Google Apps Script', 'Google Sheets', 'Looker Studio'],
   },
   {
+    id: 'astrolens',
+    personal: true,
+    category: 'Datos',
+    title: 'AstroLens Detector',
+    summary:
+      'Entrené una red neuronal para buscar arcos y anillos de Einstein en imágenes de telescopios.',
+    client: 'Proyecto personal · Astronomía',
+    context:
+      'La gravedad de una galaxia puede desviar la luz de otra más lejana y hacer que la veamos como un arco o un anillo. Construí AstroLens para encontrar candidatos a lentes gravitacionales fuertes en imágenes del Sloan Digital Sky Survey (SDSS).',
+    implementation:
+      'Con lenstronomy simulé lentes sobre fondos de cielo reales para conservar el ruido del telescopio durante el entrenamiento. Una ResNet18 en PyTorch analiza las imágenes FITS y asigna una probabilidad a cada candidato. En la interfaz de Next.js puedo ordenarlos y revisarlos uno por uno.',
+    stack: ['Python', 'PyTorch', 'lenstronomy', 'FastAPI', 'Supabase', 'Next.js'],
+    repository: 'https://github.com/JsCode7/astrolens-detector',
+  },
+  {
     id: 'agn',
+    personal: true,
     category: 'Datos',
     title: 'AGN Predictive Sub-Broker',
     summary:
