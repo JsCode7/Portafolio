@@ -1,11 +1,16 @@
 @import 'tailwindcss';
 :root {
   color-scheme: dark;
-  --bg: #141f31;
-  --blue: #75eaff;
-  --soft: #c3d0e5;
-  --white: #f8faff;
-  --line: #91b5ea38;
+  --bg: #111b30;
+  --panel: #1b2943;
+  --white: #f2f6ff;
+  --soft: #c2d0e5;
+  --blue: #83dceb;
+  --lilac: #ac9fe2;
+  --line: color-mix(in srgb, var(--soft) 19%, transparent);
+  --action: #245578;
+  --action-border: color-mix(in srgb, var(--blue) 50%, transparent);
+  --illustration-filter: saturate(0.73) brightness(0.95);
   --space: clamp(76px, 7.5vw, 124px);
 }
 html {
@@ -21,8 +26,8 @@ body {
     system-ui,
     sans-serif;
   background:
-    radial-gradient(ellipse 63% 670px at 26% 0, #57429d66, transparent 74%),
-    radial-gradient(ellipse 44% 680px at 90% 400px, #1351784d, transparent);
+    radial-gradient(ellipse 62% 650px at 24% 0, #65569342, transparent),
+    radial-gradient(ellipse 55% 730px at 90% 200px, #23598144, transparent);
 }
 body:has(dialog[open]) {
   overflow: hidden;
@@ -112,7 +117,7 @@ nav {
 nav a:hover,
 .link:hover,
 .bottom a:hover,
-.icons a:hover,
+.icons a:not(.btn):hover,
 .brand:hover {
   color: var(--blue);
 }
@@ -131,17 +136,18 @@ nav a:hover,
   padding: 0.9em 1.85em;
   border: 2px solid #95b9d3aa;
 }
-.solid {
-  background: linear-gradient(115deg, #266b99, #255e90);
-  border-color: #93e5ff26;
-  box-shadow: 0 6px 30px #32a5e123;
+.solid,
+.btn:hover,
+.go:hover,
+.item:hover .go,
+.filterbar button[aria-pressed='true'] {
+  background: var(--action);
+  border-color: var(--action-border);
+  color: var(--white);
 }
 .btn:hover,
 .go:hover {
-  background: #246e9e;
-  border-color: #98eaff9c;
   transform: translateY(-2px);
-  box-shadow: 0 0 28px #75dfff29;
 }
 .small {
   font-size: clamp(15px, 1.22vw, 19px);
@@ -159,7 +165,7 @@ nav a:hover,
   border: 1px solid var(--line);
   border-radius: 50%;
   font-size: 14px;
-  color: #cee4fb;
+  color: var(--soft);
 }
 .motion-button:hover {
   border-color: var(--blue);
@@ -192,7 +198,7 @@ h2 {
   letter-spacing: -0.018em;
   line-height: 1.22;
   margin-top: 13px;
-  color: #d8f2ff;
+  color: #dce9fa;
 }
 .intro {
   font-size: clamp(17px, 1.42vw, 22px);
@@ -245,17 +251,19 @@ h2 {
   isolation: isolate;
   overflow: hidden;
   border-top-left-radius: clamp(68px, 10vw, 160px);
-  background: linear-gradient(90deg, #a211fa, #3de4f9 58%, #b637ef);
+  background: linear-gradient(90deg, #796ca4, #70c7d8 65%, #796ca4);
   padding-top: 5px;
 }
 .story:before {
   position: absolute;
   content: '';
-  inset: 5px 0 0;
+  inset: 3px 0 0;
+  filter: saturate(0.66) brightness(0.89);
   border-top-left-radius: inherit;
   background:
     linear-gradient(90deg, #101933ee, #221746aa 38%, #190f4310 80%),
-    url('/v2/sky.webp') center/cover;
+    url('/v2/sky.webp') center/cover,
+    #142442;
   z-index: -1;
 }
 .story .inner {
@@ -268,7 +276,7 @@ h2 {
 .story p {
   font-size: clamp(17px, 1.36vw, 21px);
   margin-top: 18px;
-  color: #edf2ff;
+  color: var(--white);
   line-height: 1.65;
 }
 .astronaut {
@@ -291,9 +299,7 @@ h2 {
   font-size: 19px;
 }
 .work {
-  background:
-    radial-gradient(ellipse 58% 40% at 15% 34%, #25387160, transparent),
-    radial-gradient(ellipse 56% 40% at 95% 80%, #53298345, transparent), #101a2bcc;
+  background: #0f192cea;
 }
 .collection,
 .blog {
@@ -311,12 +317,7 @@ h2 {
   border: 1px solid #6681a9aa;
   font-size: 16px;
   font-weight: 700;
-  color: #d4dff2;
-}
-.filterbar button[aria-pressed='true'] {
-  background: #236596;
-  border-color: #317dad;
-  color: white;
+  color: var(--soft);
 }
 .filterbar button:hover {
   border-color: var(--blue);
@@ -324,7 +325,7 @@ h2 {
 .filterbar span {
   font-size: 0.88em;
   margin-left: 5px;
-  color: #aeeaff;
+  color: var(--blue);
 }
 .cases,
 .articles {
@@ -337,7 +338,7 @@ h2 {
   min-width: 0;
   text-align: left;
   align-self: start;
-  color: white;
+  color: var(--white);
 }
 .frame,
 figure {
@@ -346,20 +347,28 @@ figure {
   aspect-ratio: 16/9;
   border-radius: 22px;
   overflow: hidden;
-  background: #1c2d49;
+  background: var(--panel);
+}
+/* The brightest magenta illustrations get a quieter grade in every view. */
+:is(.shop, .fok, .astrolens, .van) {
+  --illustration-filter: saturate(0.62) brightness(0.94);
+}
+.frame img,
+.articles img,
+.scene > img,
+.cover,
+.article img {
+  filter: var(--illustration-filter);
 }
 .frame img,
 figure img {
+  opacity: 0.94;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 .item:hover img {
   transform: scale(1.055);
-}
-.item:hover .go {
-  background: #266595;
-  border-color: transparent;
 }
 .head,
 .section-title {
@@ -416,10 +425,20 @@ figure img {
   align-items: flex-start;
 }
 .contact {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background:
-    linear-gradient(90deg, #071934d9 0%, #0a1c327a 40%, #00113410 75%),
+    linear-gradient(90deg, #111b30fa, #111b30ab 40%, #111b3010 90%),
     url('/v2/contact.webp') center/cover;
-  border-top: 1px solid #61e0ff4d;
+  filter: saturate(0.65);
 }
 .contact > div {
   padding-block: clamp(78px, 7vw, 125px);
@@ -442,8 +461,8 @@ figure img {
   font-size: 17px;
 }
 .icons .btn {
-  background: #f6fbff;
-  color: #112744;
+  background: var(--white);
+  color: var(--bg);
   border: 0;
   padding: 15px 26px;
 }
@@ -469,12 +488,12 @@ figure img {
 }
 dialog {
   border: 1px solid #729ec466;
-  background: #172232;
+  background: var(--panel);
   width: min(760px, 93vw);
   max-height: 88dvh;
   border-radius: 26px;
   padding: 0;
-  color: white;
+  color: var(--white);
   overscroll-behavior: contain;
   margin: auto;
   text-align: left;
@@ -494,7 +513,7 @@ dialog .close {
   height: 44px;
   width: 44px;
   z-index: 2;
-  background: #081021ed;
+  background: #111b30ed;
   border: 1px solid #adc9ff70;
 }
 dialog .cover {
@@ -511,7 +530,7 @@ dialog h2 {
 }
 dialog p {
   margin-top: 17px;
-  color: #d5dff1;
+  color: var(--soft);
   font-size: 17px;
   line-height: 1.7;
 }
@@ -540,7 +559,7 @@ dialog .link,
   font-size: 17px;
 }
 .resume small {
-  color: #a9e6ff;
+  color: var(--blue);
 }
 .resume p {
   margin-top: 8px;
@@ -568,7 +587,7 @@ dialog .link,
   line-height: 1.85;
   margin: 26px auto;
   max-width: 68ch;
-  color: #d7e0ed;
+  color: var(--soft);
 }
 @media (max-width: 1080px) {
   .cases {
@@ -578,7 +597,7 @@ dialog .link,
   .inner {
     width: 89%;
   }
-  .contact {
+  .contact::before {
     background-position: 62% center;
   }
   .icons {
@@ -629,7 +648,7 @@ dialog .link,
     left: 6%;
     top: 76px;
     width: 88%;
-    background: #192840;
+    background: var(--panel);
     box-shadow: 0 12px 40px #08101fc4;
     border: 1px solid var(--line);
     border-radius: 20px;
@@ -730,11 +749,11 @@ dialog .link,
   .contact > div {
     padding-block: 52px 222px;
   }
-  .contact {
+  .contact::before {
     background:
-      linear-gradient(180deg, #092039 0%, #092039ed 40%, transparent 80%),
+      linear-gradient(180deg, var(--bg), #111b30ee 39%, transparent 85%),
       url('/v2/contact.webp') 52% bottom/auto 57% no-repeat,
-      #092039;
+      var(--bg);
   }
   .contact h2 {
     font-size: 47px;

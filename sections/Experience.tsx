@@ -96,7 +96,14 @@ export default function Experience() {
             ))}
           </div>
           <div id="job" className="scene" aria-live="polite">
-            <Image key={job.scene} src={'/v2/' + job.scene + '.webp'} alt="" width={832} height={466} />
+            <Image
+              className={job.scene}
+              key={job.scene}
+              src={'/v2/' + job.scene + '.webp'}
+              alt=""
+              width={832}
+              height={466}
+            />
             <div className="scene-copy" key={job.name}>
               <span className="eyebrow">{job.name}</span>
               <h3>{job.role}</h3>

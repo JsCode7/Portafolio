@@ -41,10 +41,10 @@ export default function Astronaut() {
         <Image src="/v2/astronaut.webp" alt="" width={800} height={800} loading="eager" />
         <svg className="visor" viewBox="0 0 440 440" shapeRendering="crispEdges" aria-hidden="true">
           <path fill="#0c1040" d="M172 96h38V85h13V76h20v5h5v9h7v9h5v38h-16v14h-28v10h-44z" />
-          <g ref={face} fill="#6efaff">
+          <g ref={face} fill="var(--blue)">
             {signal === 1 ? (
               <path
-                fill="#ff90fa"
+                fill="var(--lilac)"
                 d="M185 108h7v-7h12v7h7v-7h12v7h7v15h-7v7h-7v7h-6v6h-6v-6h-6v-7h-6v-7h-7z"
               />
             ) : (
@@ -66,7 +66,7 @@ export default function Astronaut() {
       {signal === 3 && (
         <svg aria-hidden="true" className="orion" viewBox="0 0 83 106">
           <path
-            stroke="#a3dfff"
+            stroke="var(--blue)"
             fill="none"
             strokeDasharray="2 2"
             d="M19 23 62 16 50 44 42 47 34 50 19 23 M34 50 20 83 63 90 50 44"
@@ -74,7 +74,7 @@ export default function Astronaut() {
           {orion.map(([x, y], i) => (
             <path
               key={x}
-              fill={i === 0 ? '#ffc282' : '#eaffff'}
+              fill={i === 0 ? '#ffc282' : 'var(--white)'}
               transform={'translate(' + x + ' ' + y + ')'}
               d="M-1 -5h2v4h4v2H1v4h-2V1h-4v-2h4z"
             />

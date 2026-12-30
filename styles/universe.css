@@ -21,15 +21,15 @@
   width: 1.5%;
   aspect-ratio: 1;
   background: var(--blue);
-  box-shadow: 0 0 12px 4px #4bffffa6;
+  box-shadow: 0 0 12px 4px #83dceb99;
 }
 .transmission {
   position: absolute;
   right: 0;
   top: 1%;
-  background: #091332;
+  background: var(--bg);
   border: 2px solid var(--blue);
-  box-shadow: -4px 4px #7759db;
+  box-shadow: -4px 4px var(--lilac);
   color: var(--blue);
   padding: 7px 12px;
   font: 700 clamp(12px, 1.1vw, 16px) monospace;
@@ -43,7 +43,7 @@
   left: -4%;
   width: 32%;
   height: auto;
-  filter: drop-shadow(0 0 5px #6cd8ff);
+  filter: drop-shadow(0 0 5px var(--blue));
   background: radial-gradient(ellipse, #121443ec, transparent 72%);
 }
 @keyframes blink {
@@ -105,6 +105,5 @@ dialog:has(.cover) {
 @keyframes pan {
   from {
     scale: 1.15;
-    filter: saturate(1.7) brightness(1.4);
   }
 }

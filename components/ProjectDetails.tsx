@@ -7,7 +7,13 @@ import Label from './Label';
 export default function ProjectDetails({ project }: { project: Project }) {
   return (
     <>
-      <Image className="cover" alt="" width={832} height={466} src={'/v2/' + project.id + '.webp'} />
+      <Image
+        className={'cover ' + project.id}
+        alt=""
+        width={832}
+        height={466}
+        src={'/v2/' + project.id + '.webp'}
+      />
       <article>
         <Label>{project.client}</Label>
         <h2>{project.title}</h2>

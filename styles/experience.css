@@ -1,6 +1,5 @@
 .career {
-  background:
-    radial-gradient(62% 80% at 0% 48%, #563b9b40, transparent), linear-gradient(#151e35ad, #121c2bc9);
+  background: linear-gradient(#16243cde, #142139e0);
 }
 .numbers {
   display: grid;
@@ -22,11 +21,11 @@
   line-height: 1.1;
   font-weight: 800;
   letter-spacing: -0.06em;
-  color: #a4eaff;
+  color: var(--blue);
 }
 .numbers em {
   font-style: normal;
-  color: #af9bfa;
+  color: var(--lilac);
 }
 .numbers span {
   font-size: clamp(16px, 1.3vw, 20px);
@@ -57,7 +56,7 @@
   bottom: 12.5%;
   width: 1px;
   left: 13px;
-  background: linear-gradient(#6be4ff, #8f6ee7, #b4a9f766);
+  background: linear-gradient(var(--blue), color-mix(in srgb, var(--lilac) 38%, transparent));
 }
 .stops button {
   display: flex;
@@ -66,7 +65,7 @@
   text-align: left;
   padding: 14px 0;
   position: relative;
-  color: #bbc6db;
+  color: var(--soft);
 }
 .stops small,
 .studies small {
@@ -88,7 +87,7 @@
   flex: none;
   width: 27px;
   height: 27px;
-  background: #1a2341;
+  background: var(--panel);
   border-radius: 50%;
   border: 1px solid #998adb84;
   transition: 0.4s;
@@ -99,25 +98,25 @@
   width: 8px;
   aspect-ratio: 1;
   transform: rotate(45deg);
-  background: #b2b0e6;
+  background: var(--lilac);
 }
 .stops button[aria-pressed='true'],
 .stops button:hover {
-  color: #fff;
+  color: var(--white);
 }
 .stops [aria-pressed='true'] small {
   color: var(--blue);
 }
 .stops [aria-pressed='true'] .waypoint,
 .stops button:hover .waypoint {
-  border-color: #65deff;
+  border-color: var(--blue);
   box-shadow:
-    0 0 0 6px #5fdcfd15,
-    0 0 20px #5fdcfd55;
+    0 0 0 6px #83dceb15,
+    0 0 20px #83dceb44;
 }
 .stops [aria-pressed='true'] .waypoint:before {
   width: 14px;
-  background: #7bf2ff;
+  background: var(--blue);
   clip-path: polygon(
     40% 0,
     60% 0,
@@ -144,7 +143,7 @@
 }
 .scene {
   min-height: clamp(414px, 33.4vw, 500px);
-  background: #152438;
+  background: var(--panel);
   position: relative;
   isolation: isolate;
   display: grid;
@@ -233,33 +232,23 @@
   margin-top: 52px;
 }
 .techgrid section {
-  --tone: #76e2ff;
   display: flex;
   flex-direction: column;
   padding: clamp(20px, 1.9vw, 31px);
   border: 1px solid var(--line);
   border-radius: 24px;
-  background: linear-gradient(135deg, #bddfff12, #bcc1ff04);
+  background: color-mix(in srgb, var(--panel) 79%, transparent);
   transition:
     transform 0.4s,
     border-color 0.4s;
 }
-.techgrid section:nth-child(2) {
-  --tone: #c4a5ff;
-}
-.techgrid section:nth-child(3) {
-  --tone: #8fbfff;
-}
-.techgrid section:nth-child(4) {
-  --tone: #7ce6db;
-}
 .techgrid section:hover {
   transform: translateY(-5px);
-  border-color: var(--tone);
-  box-shadow: 0 12px 52px -24px color-mix(in srgb, var(--tone) 40%, transparent);
+  border-color: var(--blue);
+  box-shadow: 0 12px 52px -24px color-mix(in srgb, var(--blue) 40%, transparent);
 }
 .techgrid svg {
-  color: var(--tone);
+  color: var(--blue);
   width: 40px;
   height: 40px;
   margin-bottom: 24px;
@@ -277,7 +266,7 @@
 .techgrid span {
   font-size: 14px;
   font-weight: 700;
-  color: var(--tone);
+  color: var(--blue);
   line-height: 1.75;
   margin-top: auto;
 }
@@ -295,7 +284,7 @@
   position: absolute;
   z-index: -1;
   inset: -20% 0;
-  background: radial-gradient(ellipse, #48239652, transparent 67%);
+  background: radial-gradient(ellipse, #62538f32, transparent 67%);
   pointer-events: none;
 }
 .ai h3 {
@@ -306,7 +295,7 @@
   text-wrap: pretty;
 }
 .ai strong {
-  color: #fff;
+  color: var(--white);
 }
 .ai .link {
   color: var(--blue);
@@ -391,8 +380,8 @@
     padding: 13px;
   }
   .stops button[aria-pressed='true'] {
-    background: #254365;
-    border-color: #76e2ff88;
+    background: var(--action);
+    border-color: var(--action-border);
   }
   .stops strong {
     font-size: 16px;
@@ -484,7 +473,7 @@
   isolation: isolate;
   overflow: hidden;
   padding: 36px var(--inset) 24px;
-  background: #0d1534;
+  background: var(--bg);
 }
 .job-banner .cover,
 .job-banner::before {
@@ -549,7 +538,7 @@
   stroke-width: 1.7;
 }
 .job-areas details:nth-child(even) summary svg:first-child {
-  color: #bba6ff;
+  color: var(--lilac);
 }
 .job-areas summary svg:last-child {
   margin-left: auto;

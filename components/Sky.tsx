@@ -5,7 +5,6 @@ import { Play, Pause } from 'lucide-react';
 import { createGalaxy } from './galaxy';
 import { usePathname } from 'next/navigation';
 
-const colors = ['#94f6ff', '#c2b2ff', '#daf5ff', '#82b9ff'];
 function star(ctx: CanvasRenderingContext2D, x: number, y: number, r: number) {
   ctx.fillRect(x - r / 2, y - r / 2, r, r);
   if (r > 2) {
@@ -30,6 +29,11 @@ function animateSky(
     e.preventDefault();
   }
   galaxyCanvas.addEventListener('webglcontextrestored', restore);
+  const palette = getComputedStyle(document.documentElement);
+  const colors = ['--blue', '--lilac', '--white', '--soft'].map((name) =>
+    palette.getPropertyValue(name).trim(),
+  );
+  const [cyan, , white, soft] = colors;
   const ctx = sky.getContext('2d')!;
   const pen = trail.getContext('2d')!;
   const fine = matchMedia('(hover:hover) and (pointer:fine)');
@@ -114,11 +118,11 @@ function animateSky(
       const px = (s.x * w + dx * 60 * s.depth + t * 2 * s.depth + w) % w;
       const py = (((s.y * h + dy * 45 * s.depth - offset * (0.035 + 0.14 * s.depth)) % h) + h) % h;
       const distance = attention > 0 ? Math.hypot(px - lastX, py - lastY) : Infinity;
-      ctx.fillStyle = colors[i % 4];
+      ctx.fillStyle = colors[i % colors.length];
       ctx.globalAlpha = 0.38 + 0.27 * Math.sin(t * (0.65 + s.depth) + s.phase);
       star(ctx, px, py, i % 14 === 0 ? 3 : 0.65 + s.depth);
       if (distance < 120) {
-        ctx.strokeStyle = colors[i % 4];
+        ctx.strokeStyle = colors[i % colors.length];
         ctx.globalAlpha = (1 - distance / 120) * 0.5 * attention;
         ctx.beginPath();
         ctx.moveTo(lastX, lastY);
@@ -131,7 +135,7 @@ function animateSky(
     if (u < 1) {
       const px = w * (0.88 - (Math.floor(t / 7) % 3) * 0.19) - u * 310,
         py = 50 + u * 165;
-      ctx.fillStyle = '#b7eaff';
+      ctx.fillStyle = soft;
       for (let k = 0; k < 30; k++) {
         ctx.globalAlpha = (1 - k / 30) * Math.sin(u * Math.PI) * 0.85;
         star(ctx, px + k * 3, py - k * 1.6, k === 0 ? 3 : 1.8);
@@ -143,13 +147,13 @@ function animateSky(
         pen.save();
         pen.translate(lastX, lastY);
         pen.rotate(-0.55);
-        pen.strokeStyle = '#95eaff';
+        pen.strokeStyle = cyan;
         pen.globalAlpha = 0.45 * Math.min(1, (orbitUntil - now) / 450);
         pen.beginPath();
         pen.ellipse(0, 0, 24, 10, 0, 0, 2 * Math.PI);
         pen.stroke();
         pen.globalAlpha *= 2;
-        pen.fillStyle = '#c2f4ff';
+        pen.fillStyle = white;
         star(pen, Math.cos(5 * t) * 24, Math.sin(5 * t) * 10, 2.6);
         pen.restore();
       } else orbitUntil = 0;
@@ -157,7 +161,7 @@ function animateSky(
       dust.forEach((d, i) => {
         const age = Math.max(0, (now - d.born) / 450);
         pen.globalAlpha = (1 - age) * 0.85;
-        pen.fillStyle = colors[i % 4];
+        pen.fillStyle = colors[i % colors.length];
         star(pen, d.x + age * 26 * d.vx, d.y + age * 26 * d.vy, 3.3 - age * 3);
       });
     }
