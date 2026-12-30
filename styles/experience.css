@@ -471,3 +471,118 @@
     padding: 9px;
   }
 }
+
+.job-details {
+  --inset: clamp(20px, 4vw, 40px);
+}
+.job-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 36px var(--inset) 24px;
+  background: #0d1534;
+}
+.job-banner .cover,
+.job-banner::before {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  z-index: -2;
+}
+.job-banner::before {
+  content: '';
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #081433ed, #12143480 57%, transparent),
+    linear-gradient(transparent 45%, #10192ac9);
+}
+.job-banner span {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.job-banner h2 {
+  margin: 4px 0;
+}
+.job-banner strong {
+  display: block;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.35;
+}
+.job-areas {
+  padding: 6px var(--inset) 14px;
+}
+.job-areas details + details {
+  border-top: 1px solid var(--line);
+}
+.job-areas summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 17px 0;
+  list-style: none;
+  line-height: 1.4;
+  font-size: clamp(16px, 1.5vw, 19px);
+}
+.job-areas summary:focus-visible {
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+.job-areas summary::-webkit-details-marker {
+  display: none;
+}
+.job-areas summary small {
+  display: block;
+  font-size: 15px;
+  color: var(--soft);
+  margin-top: 3px;
+}
+.job-areas summary svg:first-child {
+  color: var(--blue);
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.7;
+}
+.job-areas details:nth-child(even) summary svg:first-child {
+  color: #bba6ff;
+}
+.job-areas summary svg:last-child {
+  margin-left: auto;
+  color: var(--soft);
+}
+.job-areas details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.job-areas summary:hover strong,
+.job-areas details[open] strong {
+  color: var(--blue);
+}
+.job-areas p {
+  font-size: 16px;
+  margin: 0 22px 12px 44px;
+  line-height: 1.55;
+}
+.job-areas .tools {
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+@media (max-width: 600px) {
+  .job-banner {
+    padding-top: 26px;
+  }
+  .job-areas summary {
+    gap: 10px;
+    padding: 15px 0;
+  }
+  .job-areas summary small {
+    font-size: 14px;
+  }
+  .job-areas p {
+    margin-inline: 0;
+  }
+  .job-areas summary svg:first-child {
+    width: 21px;
+    height: 21px;
+  }
+}

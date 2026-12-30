@@ -13,12 +13,25 @@ import { jobs, education, certificates } from '@/constants/profile';
 import { projects } from '@/constants/projects';
 import Label from '@/components/Label';
 import Modal from '@/components/Modal';
+import TactechDetails from '@/components/TactechDetails';
 import ProjectDetails from '@/components/ProjectDetails';
+
+function getDetails(job: (typeof jobs)[number]) {
+  if (job.name === 'Tactech') {
+    return {
+      name: 'Mi experiencia en Tactech',
+      label: 'Ver experiencia completa',
+      content: <TactechDetails job={job} />,
+    };
+  }
+  const project = projects.find((p) => p.id === job.project)!;
+  return { name: project.title, label: 'Ver proyecto', content: <ProjectDetails project={project} /> };
+}
 
 export default function Experience() {
   const [active, setActive] = useState(0);
   const job = jobs[active];
-  const project = projects.find((p) => p.id === job.project)!;
+  const details = getDetails(job);
   const move = (amount: number) => setActive((active + amount + jobs.length) % jobs.length);
   return (
     <section id="experiencia" className="career">
@@ -89,15 +102,15 @@ export default function Experience() {
               <h3>{job.role}</h3>
               <p>{job.highlight}</p>
               <Modal
-                name={project.title}
+                name={details.name}
                 className="link"
                 label={
                   <>
-                    Ver proyecto <ArrowUpRight />
+                    {details.label} <ArrowUpRight />
                   </>
                 }
               >
-                <ProjectDetails project={project} />
+                {details.content}
               </Modal>
             </div>
           </div>

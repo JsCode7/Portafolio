@@ -4,10 +4,10 @@ export const jobs = [
     dates: 'Ago 2022 — Presente',
     role: 'Semi Senior Software Developer',
     description:
-      'Trabajo en una plataforma de salud en Azure y en pagos de autopistas en AWS. También automaticé la actualización diaria de más de 10.000 productos entre SAP Business One y Shopify.',
+      'Desarrollo aplicaciones de salud en Azure y microservicios de pago de TAG en AWS. Integré SAP Business One con Shopify para sincronizar más de 10.000 productos al día y llevé a producción más de 20 sitios web.',
     scene: 'city',
-    project: 'tag',
-    highlight: 'Más de 10 microservicios de pagos conectados con más de 8 proveedores.',
+    highlight:
+      'Desarrollo plataformas de salud y pagos de TAG, integro SAP con Shopify y he llevado a producción más de 20 sitios web.',
   },
   {
     name: 'Vandine',
