@@ -33,14 +33,14 @@ export default function Home() {
             <Label>Sobre mí</Label>
             <h2>Qué hago hoy</h2>
             <p>
-              En <strong>Tactech</strong> desarrollo una plataforma de gestión para una isapre y
-              servicios de pago de autopistas. Trabajo desde la interfaz hasta el despliegue en Azure y
-              AWS.
+              En <strong>Tactech</strong> he formado parte de distintas células de desarrollo. Me gusta
+              compartir lo que sé, proponer ideas y escuchar cómo mis compañeros abordarían el mismo
+              problema. Es una de las formas en que más aprendo.
             </p>
             <p>
-              Antes de programar, defino los criterios de aceptación y los convierto en pruebas. Uso{' '}
-              <strong>arquitectura hexagonal</strong> para poder cambiar de proveedor de pagos sin
-              reescribir las reglas del negocio.
+              He contribuido al desarrollo de una plataforma de gestión para una isapre y a la
+              arquitectura de microservicios de un sistema nacional de pagos de TAG. A lo largo de mi
+              carrera, también he llevado a producción <strong>más de 20 sitios web</strong>.
             </p>
             <p>
               Fuera del trabajo, uso Python para estudiar cómo cambia el brillo de las estrellas y buscar
