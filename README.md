@@ -1,23 +1,31 @@
+# JsDev · José Daniel Sánchez
 
-# Mi página de portafolio
-Este es mi primer proyecto de página de portafolio, creado con NextJS, Tailwind CSS, Framer Motion y Vercel. Esta página fue construida en base a lo aprendido de @JavascriptMastery en Youtube! (Lo bueno de que el conocimiento ahora sea gratisss)
+Portafolio personal construido con Next.js App Router, React, TypeScript y Tailwind CSS. La V2 conserva la inspiración del proyecto original de JavaScript Mastery y añade ilustraciones pixel art, una trayectoria interactiva y un fondo animado en Canvas.
 
-## Tecnologías utilizadas
-- [NextJS](https://nextjs.org/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Framer Motion](https://www.framer.com/motion/)
-- [Vercel](https://vercel.com/)
+## Desarrollo
 
-### Cómo ejecutar la aplicación
-- Clona este repositorio en tu máquina local
-- Instala las dependencias con npm install
-- Ejecuta el servidor de desarrollo con npm run dev
-- Abre tu navegador web y visita http://localhost:3000
+Usa Node.js 24 y npm. Desde la raíz del repositorio, ejecuta lo siguiente.
 
-## Contacto
-Si tienes alguna pregunta o comentario sobre este proyecto, por favor contáctame a través de mi correo electrónico o mis redes sociales, que se encuentran en mi página de portafolio y en mi perfil de Github.
+```sh
+npm ci
+npm run dev -- --hostname 127.0.0.1
+```
 
-¡Gracias por revisar mi proyecto!
-Espero que lo encuentres útil y te guste su diseño y funcionalidad.
+Abre [el portafolio local](http://127.0.0.1:3000). El botón junto a Contacto permite pausar las animaciones. La preferencia se guarda en el navegador y el sitio respeta la opción de movimiento reducido del sistema.
 
+## Verificación y publicación
 
+```sh
+npm run lint
+npm run typecheck
+npm run build
+```
+
+La compilación genera el sitio estático en `out/`. Usa un servidor compatible con rutas sin extensión para previsualizar la exportación. En producción, configura `NEXT_PUBLIC_SITE_URL` con la URL pública completa para los metadatos sociales si no se proporciona `VERCEL_PROJECT_PRODUCTION_URL`.
+
+## Contenido
+
+- `constants/profile.ts` reúne cargos, formación y contacto. Cada entrada de la trayectoria enlaza a un identificador de `constants/projects.ts`.
+- `constants/posts.ts` mantiene los artículos y sus rutas originales en `/blog/[slug]`.
+- `public/v2/` contiene las imágenes WebP y el CV personal descargable. Al actualizar la experiencia, revisa también las cifras de `sections/Experience.tsx` y el PDF.
+- `components/Sky.tsx` y `styles/motion.css` controlan el movimiento del fondo y las interacciones del puntero.
