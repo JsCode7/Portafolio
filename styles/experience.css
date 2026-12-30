@@ -41,15 +41,106 @@
 }
 .journey-board {
   display: grid;
-  grid-template-columns: 1fr 1.14fr;
+  grid-template-columns: 1fr 2.1fr;
   gap: 4%;
-  margin: 24px 0 32px;
+  margin: 48px 0 32px;
 }
+.stops {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+}
+.stops::before {
+  position: absolute;
+  content: '';
+  top: 12.5%;
+  bottom: 12.5%;
+  width: 1px;
+  left: 13px;
+  background: linear-gradient(#6be4ff, #8f6ee7, #b4a9f766);
+}
+.stops button {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  text-align: left;
+  padding: 14px 0;
+  position: relative;
+  color: #bbc6db;
+}
+.stops small,
 .studies small {
   display: block;
   color: var(--soft);
   font-size: 14px;
   font-weight: 500;
+}
+.stops strong {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(19px, 1.7vw, 26px);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.waypoint {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 27px;
+  height: 27px;
+  background: #1a2341;
+  border-radius: 50%;
+  border: 1px solid #998adb84;
+  transition: 0.4s;
+}
+.waypoint::before {
+  content: '';
+  display: block;
+  width: 8px;
+  aspect-ratio: 1;
+  transform: rotate(45deg);
+  background: #b2b0e6;
+}
+.stops button[aria-pressed='true'],
+.stops button:hover {
+  color: #fff;
+}
+.stops [aria-pressed='true'] small {
+  color: var(--blue);
+}
+.stops [aria-pressed='true'] .waypoint,
+.stops button:hover .waypoint {
+  border-color: #65deff;
+  box-shadow:
+    0 0 0 6px #5fdcfd15,
+    0 0 20px #5fdcfd55;
+}
+.stops [aria-pressed='true'] .waypoint:before {
+  width: 14px;
+  background: #7bf2ff;
+  clip-path: polygon(
+    40% 0,
+    60% 0,
+    60% 28%,
+    75% 28%,
+    75% 40%,
+    100% 40%,
+    100% 60%,
+    75% 60%,
+    75% 75%,
+    60% 75%,
+    60% 100%,
+    40% 100%,
+    40% 75%,
+    25% 75%,
+    25% 60%,
+    0 60%,
+    0 40%,
+    25% 40%,
+    25% 28%,
+    40% 28%
+  );
+  transform: none;
 }
 .scene {
   min-height: clamp(414px, 33.4vw, 500px);
@@ -230,15 +321,17 @@
   .numbers span {
     max-width: 8.2em;
   }
+  .journey-board {
+    grid-template-columns: 1fr 1.8fr;
+  }
+  .stops button {
+    gap: 16px;
+  }
   .ai {
     gap: 5%;
   }
 }
 @media (max-width: 900px) {
-  .journey-board {
-    grid-template-columns: 1fr 1fr;
-    gap: 2%;
-  }
   .numbers div,
   .numbers div + div {
     flex-direction: column;
@@ -278,6 +371,30 @@
   .section-title .go {
     width: 37px;
     font-size: 16px;
+  }
+  .stops {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 9px;
+  }
+  .stops::before,
+  .waypoint {
+    display: none;
+  }
+  .stops button {
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 13px;
+  }
+  .stops button[aria-pressed='true'] {
+    background: #254365;
+    border-color: #76e2ff88;
+  }
+  .stops strong {
+    font-size: 16px;
+  }
+  .stops small {
+    font-size: 12px;
   }
   .scene {
     min-height: 375px;
@@ -349,5 +466,8 @@
 @media (max-width: 380px) {
   .section-title h2 {
     font-size: 29px;
+  }
+  .stops button {
+    padding: 9px;
   }
 }

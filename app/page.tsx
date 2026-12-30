@@ -26,27 +26,25 @@ export default function Home() {
           </a>
           <Resume />
         </div>
-        <a href="#mapa" className="map-link">
-          <span className="orb" aria-hidden="true" />
-          Mapa estelar <ArrowDown />
-        </a>
       </div>
       <section className="story" id="sobre-mi">
         <div className="inner">
           <div>
             <Label>Sobre mí</Label>
-            <h2>Cómo empecé</h2>
+            <h2>Qué hago hoy</h2>
             <p>
-              En 2017 empecé a trabajar en Fokus Home. Migré su tienda de WordPress a Shopify y conecté
-              el carrito de compras con Pago Fácil.
+              En <strong>Tactech</strong> desarrollo una plataforma de gestión para una isapre y
+              servicios de pago de autopistas. Trabajo desde la interfaz hasta el despliegue en Azure y
+              AWS.
             </p>
             <p>
-              Hoy diseño interfaces, conecto servicios y despliego aplicaciones en{' '}
-              <strong>AWS y Azure</strong>.
+              Antes de programar, defino los criterios de aceptación y los convierto en pruebas. Uso{' '}
+              <strong>arquitectura hexagonal</strong> para poder cambiar de proveedor de pagos sin
+              reescribir las reglas del negocio.
             </p>
             <p>
-              En mi tiempo libre combino la programación con la astronomía. Escribo código para estudiar
-              cómo cambia el brillo de las estrellas y los núcleos de galaxias.
+              Fuera del trabajo, uso Python para estudiar cómo cambia el brillo de las estrellas y buscar
+              anillos de Einstein en imágenes de telescopios.
             </p>
           </div>
           <Astronaut />
